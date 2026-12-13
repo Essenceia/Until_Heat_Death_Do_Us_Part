@@ -41,6 +41,11 @@ reg       clk_phase_sel_q;
 	.I(clk_phase_sel_i),
 	.Z(clk_phase_sel_next)
 );
+`elseif SCL_gf180mcu_fd_sc_mcu9t5v0
+(* dont_touch *)gf180mcu_fd_sc_mcu9t5v0__buf_1 m_buf_clk_phase_sel(
+	.I(clk_phase_sel_i),
+	.Z(clk_phase_sel_next)
+);
 `else
 assign clk_phase_sel_next = clk_phase_sel_i;
 `endif
@@ -53,6 +58,13 @@ assign ref_clk_buf = ref_clk;
 
 `ifdef SCL_gf180mcu_fd_sc_mcu7t5v0
 gf180mcu_fd_sc_mcu7t5v0__mux2_2 m_ref_clk_mux(
+	.I0(ref_clk_inv),
+	.I1(ref_clk),
+	.S(clk_phase_sel_q),
+	.Z(inner_clk)
+);
+`elseif SCL_gf180mcu_fd_sc_mcu9t5v0
+gf180mcu_fd_sc_mcu9t5v0__mux2_2 m_ref_clk_mux(
 	.I0(ref_clk_inv),
 	.I1(ref_clk),
 	.S(clk_phase_sel_q),
