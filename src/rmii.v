@@ -86,7 +86,7 @@ gf180mcu_fd_sc_mcu7t5v0__dlyb_4 m_dly_rx_err(
 	.Z(mac_rx_err_next)
 );
 
-`elseif SCL_gf180mcu_fd_sc_mcu9t5v0
+`elsif SCL_gf180mcu_fd_sc_mcu9t5v0
 
 gf180mcu_fd_sc_mcu9t5v0__dlyb_4 m_dly_rx_v(
 	.I(phy_rx_v_i),
